@@ -1,5 +1,5 @@
 {% set name = "radis" %}
-{% set version = "0.15" %}
+{% set version = "0.17.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/radis-{{ version }}.tar.gz
-  sha256: 82320a54dd1d133672ef229f4346f5b3d0a6ff5f24a017efa470d890f40ddb2e
+  sha256: 067589974fe04215f2b103d3a20d809d884c5ed3371bfb35ab343a34c135eac5
 
 build:
   script: {{ PYTHON }} -m pip install . -vv
@@ -27,32 +27,42 @@ requirements:
   run:
     # runtime dependencies
     - python
-    - astropy
-    - astroquery >=0.3.9
-    - beautifulsoup4
+    - astropy >=4.3.1
+    - astroquery >=0.4.6
+    - beautifulsoup4 >=4.10.0
     - configparser
-    - cython
-    - lxml
-    - matplotlib-base
-    - habanero
-    - h5py
+    - cryptography
+    - habanero >=1.2.0
+    - h5py >=3.2.1
     - hjson-py
-    - ipython >=7.0.0
     - joblib
     - json_tricks >=3.15.0
-    - pandas >=1.0.5
-    - plotly >=2.5.1
-    - progressbar2
-    - numba
-    - mpldatacursor
-    - peakutils
-    - termcolor
-    - pytables
-    - pytest
-    - psutil
-    - seaborn
-    - scipy >=1.4.0
     - lmfit
+    - lxml
+    - matplotlib-base
+    - mpldatacursor
+    - numba
+    - pandas
+    - peakutils
+    - periodictable
+    - plotly >=2.5.1
+    - psutil
+    - python-dotenv
+    - requests
+    - ruamel.yaml
+    - scipy >=1.4.0
+    - seaborn
+    - pytables
+    - termcolor
+    - toml
+    - tqdm
+    - vaex-core # [py<313]
+    - vaex-hdf5 # [py<313]
+    - vaex-viz # [py<313]
+    # hitran-api, publib and vulkan are declared on PyPI but are not
+    # packaged on conda-forge; they are only imported lazily for optional
+    # features (HAPI database downloads, matplotlib plot styling, GPU
+    # backend), so they are intentionally omitted here.
     - {{ pin_compatible('numpy') }}
 
 test:
